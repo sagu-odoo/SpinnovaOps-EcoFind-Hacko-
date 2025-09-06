@@ -12,6 +12,13 @@ A modern, AI-powered marketplace for pre-owned items that promotes sustainable s
 - **Responsive Design**: Beautiful UI that works on all devices
 - **SQLite Database**: No external database setup required
 
+
+![GitHub Logo](https://github.com/SpinnovaOps/EcoFind-Hacko-/blob/main/src/D78F4430-5376-4146-BF20-CE253913E0B3.JPG)
+![Github Logo](https://github.com/SpinnovaOps/EcoFind-Hacko-/blob/main/src/71039F58-B1C8-4CC9-A0D3-4766978E9A13.JPG)
+![Github Logo](https://github.com/SpinnovaOps/EcoFind-Hacko-/blob/main/src/170425FA-96D3-47AB-BC67-32587FDB43CA.JPG)
+![Github Logo](https://github.com/SpinnovaOps/EcoFind-Hacko-/blob/main/src/F65673E0-2C44-4A9A-9C6E-19B41EFB9725.JPG)
+
+
 ## 🚀 Quick Start
 
 ### Prerequisites
