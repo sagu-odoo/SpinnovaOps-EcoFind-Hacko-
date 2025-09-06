@@ -9,6 +9,7 @@ import json
 import random
 import string
 from dotenv import load_dotenv
+from sample_data import get_sample_products, get_products_by_category, get_product_by_id, search_products
 
 # Load environment variables
 load_dotenv()
@@ -362,45 +363,660 @@ def create_sample_data():
             seller = Seller.query.first()
             if seller:
                 sample_products = [
+                    # Electronics (10 items)
                     {
-                        'title': 'Vintage MacBook Pro 13"',
-                        'description': 'Well-maintained MacBook Pro from 2019. Perfect for students and professionals. Includes original charger.',
+                        'title': 'MacBook Pro 13" 2019',
+                        'description': 'Well-maintained MacBook Pro with 8GB RAM, 256GB SSD. Perfect for students and professionals. Includes original charger and box.',
                         'price': 899.99,
                         'category': 'Electronics',
                         'condition': 'good',
                         'images': ['https://images.pexels.com/photos/205421/pexels-photo-205421.jpeg?auto=compress&cs=tinysrgb&w=400']
                     },
                     {
-                        'title': 'Sustainable Cotton Jacket',
-                        'description': 'Organic cotton jacket in excellent condition. Size M. Perfect for casual wear.',
-                        'price': 45.00,
+                        'title': 'iPhone 12 Pro - Unlocked',
+                        'description': 'iPhone 12 Pro 128GB in excellent condition. Unlocked to all carriers. Screen protector and case included.',
+                        'price': 649.99,
+                        'category': 'Electronics',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1092644/pexels-photo-1092644.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Samsung 4K Smart TV 55"',
+                        'description': '55-inch Samsung 4K UHD Smart TV with HDR. Great picture quality, includes remote and wall mount.',
+                        'price': 399.99,
+                        'category': 'Electronics',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1444416/pexels-photo-1444416.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Nintendo Switch OLED',
+                        'description': 'Nintendo Switch OLED model with enhanced screen. Includes Joy-Con controllers, dock, and 3 games.',
+                        'price': 299.99,
+                        'category': 'Electronics',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1298601/pexels-photo-1298601.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Sony WH-1000XM4 Headphones',
+                        'description': 'Premium noise-canceling wireless headphones. Excellent sound quality, 30-hour battery life.',
+                        'price': 199.99,
+                        'category': 'Electronics',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'iPad Air 4th Gen',
+                        'description': 'iPad Air with 64GB storage, Wi-Fi model. Perfect for work, study, or entertainment. Includes Apple Pencil.',
+                        'price': 449.99,
+                        'category': 'Electronics',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1334597/pexels-photo-1334597.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Canon EOS Rebel T7i',
+                        'description': 'DSLR camera with 18-55mm lens. Great for photography enthusiasts. Includes battery, charger, and memory card.',
+                        'price': 379.99,
+                        'category': 'Electronics',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Gaming Mechanical Keyboard',
+                        'description': 'RGB mechanical gaming keyboard with blue switches. Perfect for gaming and typing. Barely used.',
+                        'price': 89.99,
+                        'category': 'Electronics',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/2115256/pexels-photo-2115256.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Bluetooth Speaker JBL Charge 4',
+                        'description': 'Portable waterproof Bluetooth speaker with 20-hour battery. Great sound quality for outdoor activities.',
+                        'price': 79.99,
+                        'category': 'Electronics',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Fitbit Versa 3 Smartwatch',
+                        'description': 'Fitness smartwatch with GPS, heart rate monitor, and 6+ day battery life. Includes extra bands.',
+                        'price': 149.99,
+                        'category': 'Electronics',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/393047/pexels-photo-393047.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    
+                    # Clothing (10 items)
+                    {
+                        'title': 'Vintage Levi\'s Denim Jacket',
+                        'description': 'Classic Levi\'s denim jacket from the 90s. Size M. Perfect vintage condition with authentic fading.',
+                        'price': 65.00,
                         'category': 'Clothing',
                         'condition': 'excellent',
                         'images': ['https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg?auto=compress&cs=tinysrgb&w=400']
                     },
                     {
+                        'title': 'Nike Air Jordan 1 Sneakers',
+                        'description': 'Authentic Nike Air Jordan 1 in size 10. Good condition with minimal wear. Classic colorway.',
+                        'price': 120.00,
+                        'category': 'Clothing',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Patagonia Fleece Jacket',
+                        'description': 'Patagonia Better Sweater fleece jacket in navy blue. Size L. Excellent for outdoor activities.',
+                        'price': 85.00,
+                        'category': 'Clothing',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Designer Silk Scarf',
+                        'description': 'Beautiful silk scarf with floral pattern. 100% silk, perfect for adding elegance to any outfit.',
+                        'price': 45.00,
+                        'category': 'Clothing',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Wool Winter Coat',
+                        'description': 'Warm wool winter coat in charcoal gray. Size M. Perfect for cold weather, barely worn.',
+                        'price': 95.00,
+                        'category': 'Clothing',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1124468/pexels-photo-1124468.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Vintage Band T-Shirt',
+                        'description': 'Authentic vintage band t-shirt from the 80s. Size L. Soft cotton with original graphics.',
+                        'price': 35.00,
+                        'category': 'Clothing',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1656684/pexels-photo-1656684.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Leather Handbag',
+                        'description': 'Genuine leather handbag in brown. Multiple compartments, perfect for daily use. Shows minimal wear.',
+                        'price': 75.00,
+                        'category': 'Clothing',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Cashmere Sweater',
+                        'description': '100% cashmere sweater in cream color. Size S. Incredibly soft and warm, perfect for winter.',
+                        'price': 110.00,
+                        'category': 'Clothing',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Running Shoes Adidas',
+                        'description': 'Adidas Ultraboost running shoes in size 9. Great for running and casual wear. Comfortable and supportive.',
+                        'price': 89.00,
+                        'category': 'Clothing',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Formal Dress Shirt',
+                        'description': 'White formal dress shirt, size 16/34. Perfect for business or formal occasions. Wrinkle-resistant fabric.',
+                        'price': 25.00,
+                        'category': 'Clothing',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1656684/pexels-photo-1656684.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    
+                    # Books (10 items)
+                    {
+                        'title': 'The Great Gatsby - F. Scott Fitzgerald',
+                        'description': 'Classic American novel in excellent condition. Paperback edition with minimal wear on pages.',
+                        'price': 8.99,
+                        'category': 'Books',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Programming Cookbook - Python',
+                        'description': 'Comprehensive Python programming guide with practical examples. Great for beginners and intermediate programmers.',
+                        'price': 35.00,
+                        'category': 'Books',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Harry Potter Complete Series',
+                        'description': 'Complete set of Harry Potter books 1-7. Paperback editions in good condition. Perfect for fans or new readers.',
+                        'price': 45.00,
+                        'category': 'Books',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Atomic Habits - James Clear',
+                        'description': 'Bestselling self-help book about building good habits. Hardcover edition, like new condition.',
+                        'price': 18.99,
+                        'category': 'Books',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Cookbook - Mediterranean Cuisine',
+                        'description': 'Beautiful cookbook with over 200 Mediterranean recipes. Full-color photos and easy-to-follow instructions.',
+                        'price': 22.00,
+                        'category': 'Books',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'The Art of War - Sun Tzu',
+                        'description': 'Classic strategy book, leather-bound edition. Timeless wisdom for business and life.',
+                        'price': 15.99,
+                        'category': 'Books',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'National Geographic Atlas',
+                        'description': 'Large format world atlas with detailed maps and geographical information. Perfect for students or travelers.',
+                        'price': 28.00,
+                        'category': 'Books',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Sapiens - Yuval Noah Harari',
+                        'description': 'Fascinating book about human history and evolution. Paperback edition in very good condition.',
+                        'price': 16.99,
+                        'category': 'Books',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Children\'s Picture Book Collection',
+                        'description': 'Set of 15 children\'s picture books for ages 3-8. Classic stories including fairy tales and modern favorites.',
+                        'price': 32.00,
+                        'category': 'Books',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Photography Manual - Digital SLR',
+                        'description': 'Complete guide to digital SLR photography. Covers techniques, composition, and post-processing.',
+                        'price': 24.99,
+                        'category': 'Books',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    
+                    # Furniture (10 items)
+                    {
                         'title': 'Wooden Coffee Table',
-                        'description': 'Beautiful handcrafted wooden coffee table. Minor scratches but very sturdy.',
+                        'description': 'Beautiful handcrafted oak coffee table. 48" x 24" with lower shelf. Minor scratches but very sturdy.',
                         'price': 120.00,
                         'category': 'Furniture',
-                        'condition': 'fair',
+                        'condition': 'good',
                         'images': ['https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=400']
                     },
                     {
-                        'title': 'iPhone 12 - Unlocked',
-                        'description': 'iPhone 12 in great condition. 128GB storage, unlocked to all carriers. Screen protector applied.',
-                        'price': 499.99,
-                        'category': 'Electronics',
+                        'title': 'Leather Office Chair',
+                        'description': 'Executive leather office chair with ergonomic design. Adjustable height and tilt. Very comfortable.',
+                        'price': 185.00,
+                        'category': 'Furniture',
                         'condition': 'good',
-                        'images': ['https://images.pexels.com/photos/1092644/pexels-photo-1092644.jpeg?auto=compress&cs=tinysrgb&w=400']
+                        'images': ['https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400']
                     },
                     {
-                        'title': 'Nintendo Switch Console',
-                        'description': 'Nintendo Switch with Joy-Con controllers. Includes dock and all cables. Light usage.',
-                        'price': 249.99,
-                        'category': 'Electronics',
+                        'title': 'Vintage Bookshelf',
+                        'description': 'Solid wood bookshelf with 5 shelves. 72" tall x 36" wide. Perfect for books, decor, or storage.',
+                        'price': 95.00,
+                        'category': 'Furniture',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Dining Table Set',
+                        'description': 'Round dining table with 4 chairs. Seats 4-6 people comfortably. Mahogany finish, excellent condition.',
+                        'price': 299.00,
+                        'category': 'Furniture',
                         'condition': 'excellent',
-                        'images': ['https://images.pexels.com/photos/1298601/pexels-photo-1298601.jpeg?auto=compress&cs=tinysrgb&w=400']
+                        'images': ['https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Queen Size Bed Frame',
+                        'description': 'Modern platform bed frame in walnut finish. Queen size, includes headboard. Easy assembly.',
+                        'price': 225.00,
+                        'category': 'Furniture',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Antique Dresser',
+                        'description': 'Beautiful antique dresser with 6 drawers and mirror. Solid wood construction, refinished.',
+                        'price': 175.00,
+                        'category': 'Furniture',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Comfortable Armchair',
+                        'description': 'Upholstered armchair in gray fabric. Perfect for reading corner or living room. Very comfortable.',
+                        'price': 145.00,
+                        'category': 'Furniture',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'TV Stand Entertainment Center',
+                        'description': 'Modern TV stand with storage compartments. Fits TVs up to 65". Cable management included.',
+                        'price': 89.00,
+                        'category': 'Furniture',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Kitchen Island Cart',
+                        'description': 'Mobile kitchen island with butcher block top. Includes storage and towel rack. Great for extra prep space.',
+                        'price': 135.00,
+                        'category': 'Furniture',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Outdoor Patio Set',
+                        'description': 'Weather-resistant patio furniture set. Table and 4 chairs, perfect for outdoor dining.',
+                        'price': 199.00,
+                        'category': 'Furniture',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    
+                    # Toys (10 items)
+                    {
+                        'title': 'LEGO Creator Expert Set',
+                        'description': 'Large LEGO Creator Expert building set with 2000+ pieces. Complete with instructions and original box.',
+                        'price': 89.99,
+                        'category': 'Toys',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1337247/pexels-photo-1337247.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Remote Control Drone',
+                        'description': 'Beginner-friendly RC drone with camera. 15-minute flight time, includes extra batteries and carrying case.',
+                        'price': 65.00,
+                        'category': 'Toys',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1337247/pexels-photo-1337247.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Barbie Dreamhouse Playset',
+                        'description': 'Large Barbie Dreamhouse with furniture and accessories. 3 stories, elevator, and lights. Hours of fun!',
+                        'price': 125.00,
+                        'category': 'Toys',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1337247/pexels-photo-1337247.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Board Game Collection',
+                        'description': 'Set of 8 classic board games including Monopoly, Scrabble, and Clue. Perfect for family game nights.',
+                        'price': 45.00,
+                        'category': 'Toys',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1337247/pexels-photo-1337247.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Electric Ride-On Car',
+                        'description': 'Kids electric car with working lights and sounds. For ages 3-8, includes charger and remote control.',
+                        'price': 199.00,
+                        'category': 'Toys',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1337247/pexels-photo-1337247.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Wooden Train Set',
+                        'description': 'Complete wooden train set with tracks, bridges, and buildings. Compatible with major brands.',
+                        'price': 55.00,
+                        'category': 'Toys',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1337247/pexels-photo-1337247.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Action Figure Collection',
+                        'description': 'Set of 12 superhero action figures with accessories. Perfect for imaginative play and collecting.',
+                        'price': 35.00,
+                        'category': 'Toys',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1337247/pexels-photo-1337247.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Educational Tablet for Kids',
+                        'description': 'Learning tablet with educational games and apps. Ages 3-9, durable case included.',
+                        'price': 79.99,
+                        'category': 'Toys',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1337247/pexels-photo-1337247.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Art Supply Kit',
+                        'description': 'Complete art set with crayons, markers, colored pencils, and paper. Perfect for creative kids.',
+                        'price': 25.00,
+                        'category': 'Toys',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1337247/pexels-photo-1337247.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Puzzle Collection',
+                        'description': 'Set of 6 jigsaw puzzles ranging from 100-1000 pieces. Various themes including animals and landscapes.',
+                        'price': 28.00,
+                        'category': 'Toys',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1337247/pexels-photo-1337247.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    
+                    # Sports (10 items)
+                    {
+                        'title': 'Mountain Bike - Trek',
+                        'description': 'Trek mountain bike with 21-speed transmission. Great for trails and city riding. Recently serviced.',
+                        'price': 299.00,
+                        'category': 'Sports',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Golf Club Set',
+                        'description': 'Complete golf club set with bag. Includes driver, irons, wedges, and putter. Perfect for beginners.',
+                        'price': 189.00,
+                        'category': 'Sports',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Tennis Racket Wilson Pro',
+                        'description': 'Professional Wilson tennis racket with grip tape. Excellent for intermediate to advanced players.',
+                        'price': 75.00,
+                        'category': 'Sports',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Yoga Mat and Accessories',
+                        'description': 'Premium yoga mat with blocks, strap, and carrying bag. Non-slip surface, perfect for home practice.',
+                        'price': 45.00,
+                        'category': 'Sports',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Basketball Hoop Portable',
+                        'description': 'Adjustable height basketball hoop (7-10 feet). Perfect for driveway or backyard. Includes basketball.',
+                        'price': 149.00,
+                        'category': 'Sports',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Dumbbells Set',
+                        'description': 'Adjustable dumbbell set 5-50 lbs per dumbbell. Space-saving design with quick weight changes.',
+                        'price': 199.00,
+                        'category': 'Sports',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Skateboard Complete',
+                        'description': 'Complete skateboard setup with quality trucks and wheels. Great for beginners and street skating.',
+                        'price': 65.00,
+                        'category': 'Sports',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Swimming Goggles and Gear',
+                        'description': 'Professional swimming goggles, swim cap, and kickboard. Perfect for pool training and fitness.',
+                        'price': 35.00,
+                        'category': 'Sports',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Soccer Ball and Cleats',
+                        'description': 'Official size soccer ball and cleats (size 9). Perfect for recreational play and practice.',
+                        'price': 55.00,
+                        'category': 'Sports',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Camping Backpack',
+                        'description': '65L hiking backpack with rain cover. Perfect for multi-day camping trips and hiking adventures.',
+                        'price': 89.00,
+                        'category': 'Sports',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    
+                    # Home & Garden (10 items)
+                    {
+                        'title': 'Garden Tool Set',
+                        'description': 'Complete garden tool set with shovel, rake, pruners, and trowel. Perfect for gardening enthusiasts.',
+                        'price': 45.00,
+                        'category': 'Home & Garden',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Outdoor String Lights',
+                        'description': '48ft LED string lights, weatherproof. Perfect for patio, garden, or party decoration.',
+                        'price': 25.00,
+                        'category': 'Home & Garden',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Ceramic Planter Set',
+                        'description': 'Set of 6 ceramic planters in various sizes. Drainage holes included, perfect for indoor plants.',
+                        'price': 35.00,
+                        'category': 'Home & Garden',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Pressure Washer Electric',
+                        'description': 'Electric pressure washer 1800 PSI. Great for cleaning driveways, decks, and outdoor furniture.',
+                        'price': 125.00,
+                        'category': 'Home & Garden',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Lawn Mower Push Type',
+                        'description': 'Manual push lawn mower, eco-friendly and quiet. Perfect for small to medium lawns.',
+                        'price': 89.00,
+                        'category': 'Home & Garden',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Outdoor Fire Pit',
+                        'description': 'Steel fire pit with cooking grate and spark screen. Perfect for backyard gatherings.',
+                        'price': 95.00,
+                        'category': 'Home & Garden',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Garden Hose with Nozzle',
+                        'description': '50ft expandable garden hose with spray nozzle. Lightweight and easy to store.',
+                        'price': 28.00,
+                        'category': 'Home & Garden',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Patio Umbrella',
+                        'description': '9ft patio umbrella with tilt function. UV protection fabric, includes base weight.',
+                        'price': 65.00,
+                        'category': 'Home & Garden',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Indoor Plant Collection',
+                        'description': 'Set of 5 low-maintenance indoor plants including snake plant and pothos. Includes care instructions.',
+                        'price': 45.00,
+                        'category': 'Home & Garden',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Outdoor Thermometer Station',
+                        'description': 'Weather station with temperature, humidity, and barometric pressure. Solar powered with display.',
+                        'price': 55.00,
+                        'category': 'Home & Garden',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    
+                    # Other (10 items)
+                    {
+                        'title': 'Vintage Vinyl Record Collection',
+                        'description': 'Collection of 50 vintage vinyl records from the 60s-80s. Various genres including rock, jazz, and classical.',
+                        'price': 125.00,
+                        'category': 'Other',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Sewing Machine Singer',
+                        'description': 'Singer sewing machine with multiple stitch patterns. Perfect for beginners and hobbyists.',
+                        'price': 89.00,
+                        'category': 'Other',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Musical Keyboard Yamaha',
+                        'description': '61-key Yamaha keyboard with built-in rhythms and sounds. Includes stand and power adapter.',
+                        'price': 149.00,
+                        'category': 'Other',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Toolbox with Hand Tools',
+                        'description': 'Complete toolbox with screwdrivers, wrenches, hammer, and measuring tools. Perfect for home repairs.',
+                        'price': 65.00,
+                        'category': 'Other',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Antique Jewelry Box',
+                        'description': 'Beautiful wooden jewelry box with velvet interior. Multiple compartments and mirror.',
+                        'price': 45.00,
+                        'category': 'Other',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Pet Carrier Large',
+                        'description': 'Large pet carrier suitable for dogs up to 70 lbs. Airline approved with comfortable padding.',
+                        'price': 55.00,
+                        'category': 'Other',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Craft Supply Organizer',
+                        'description': 'Large craft organizer with multiple drawers and compartments. Perfect for scrapbooking and crafts.',
+                        'price': 35.00,
+                        'category': 'Other',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Telescope Beginner',
+                        'description': 'Beginner telescope with tripod and eyepieces. Great for stargazing and moon observation.',
+                        'price': 95.00,
+                        'category': 'Other',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Luggage Set 3-Piece',
+                        'description': 'Matching 3-piece luggage set with wheels. Perfect for travel, various sizes included.',
+                        'price': 85.00,
+                        'category': 'Other',
+                        'condition': 'good',
+                        'images': ['https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400']
+                    },
+                    {
+                        'title': 'Wall Art Canvas Set',
+                        'description': 'Set of 3 canvas wall art pieces with nature themes. Ready to hang, perfect for living room.',
+                        'price': 39.00,
+                        'category': 'Other',
+                        'condition': 'excellent',
+                        'images': ['https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400']
                     }
                 ]
                 
@@ -741,21 +1357,90 @@ def update_profile():
 
 # Product routes
 @app.route('/api/products', methods=['GET'])
-@login_required
 def get_products():
     try:
-        category = request.args.get('category', '')
+        category = request.args.get('category')
+        products = get_products_by_category(category)
         
-        query = Product.query.filter_by(availability=True)
+        # Convert to frontend format
+        formatted_products = []
+        for product in products:
+            formatted_product = {
+                'id': product['id'],
+                'title': product['title'],
+                'description': product['description'],
+                'price': product['price'],
+                'category': product['category'],
+                'images': product['images'],
+                'sellerId': product['seller_id'],
+                'sellerName': product['seller_name'],
+                'condition': product['condition'],
+                'availability': product['availability'],
+                'createdAt': datetime.now().isoformat() + 'Z',
+                'updatedAt': datetime.now().isoformat() + 'Z'
+            }
+            formatted_products.append(formatted_product)
         
         if category:
-            query = query.filter_by(category=category)
+            return jsonify({'products': formatted_products})
         
-        products = query.all()
-        products_dict = [product.to_dict() for product in products]
+        return jsonify({'products': formatted_products})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/api/products/<product_id>', methods=['GET'])
+def get_product_by_id_route(product_id):
+    try:
+        product = get_product_by_id(product_id)
+        if not product:
+            return jsonify({'error': 'Product not found'}), 404
         
-        return jsonify({'products': products_dict}), 200
+        # Convert to frontend format
+        formatted_product = {
+            'id': product['id'],
+            'title': product['title'],
+            'description': product['description'],
+            'price': product['price'],
+            'category': product['category'],
+            'images': product['images'],
+            'sellerId': product['seller_id'],
+            'sellerName': product['seller_name'],
+            'condition': product['condition'],
+            'availability': product['availability'],
+            'createdAt': datetime.now().isoformat() + 'Z',
+            'updatedAt': datetime.now().isoformat() + 'Z'
+        }
         
+        return jsonify({'product': formatted_product})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/api/products/search', methods=['GET'])
+def search_products_route():
+    try:
+        query = request.args.get('q', '')
+        products = search_products(query)
+        
+        # Convert to frontend format
+        formatted_products = []
+        for product in products:
+            formatted_product = {
+                'id': product['id'],
+                'title': product['title'],
+                'description': product['description'],
+                'price': product['price'],
+                'category': product['category'],
+                'images': product['images'],
+                'sellerId': product['seller_id'],
+                'sellerName': product['seller_name'],
+                'condition': product['condition'],
+                'availability': product['availability'],
+                'createdAt': datetime.now().isoformat() + 'Z',
+                'updatedAt': datetime.now().isoformat() + 'Z'
+            }
+            formatted_products.append(formatted_product)
+        
+        return jsonify({'products': formatted_products})
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
@@ -820,73 +1505,35 @@ def delete_product(product_id):
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
-# Search routes
-@app.route('/api/products/search', methods=['GET'])
-@login_required
-def search_products():
-    try:
-        query = request.args.get('q', '')
-        
-        if not query:
-            return jsonify({'products': []}), 200
-        
-        products = Product.query.filter(
-            db.or_(
-                Product.title.contains(query),
-                Product.description.contains(query),
-                Product.category.contains(query)
-            ),
-            Product.availability == True
-        ).all()
-        
-        products_dict = [product.to_dict() for product in products]
-        
-        return jsonify({'products': products_dict}), 200
-        
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
-
 @app.route('/api/products/ai-search', methods=['POST'])
-@login_required
-def ai_search():
+def ai_search_products():
     try:
         data = request.get_json()
         query = data.get('query', '')
         
-        if not query:
-            return jsonify({'products': []}), 200
+        # Use search functionality (in production, this would use AI)
+        products = search_products(query)
         
-        # Simple AI search implementation
-        all_products = Product.query.filter_by(availability=True).all()
-        keywords = query.lower().split()
-        scored_products = []
+        # Convert to frontend format
+        formatted_products = []
+        for product in products:
+            formatted_product = {
+                'id': product['id'],
+                'title': product['title'],
+                'description': product['description'],
+                'price': product['price'],
+                'category': product['category'],
+                'images': product['images'],
+                'sellerId': product['seller_id'],
+                'sellerName': product['seller_name'],
+                'condition': product['condition'],
+                'availability': product['availability'],
+                'createdAt': datetime.now().isoformat() + 'Z',
+                'updatedAt': datetime.now().isoformat() + 'Z'
+            }
+            formatted_products.append(formatted_product)
         
-        for product in all_products:
-            score = 0
-            title_lower = product.title.lower()
-            desc_lower = product.description.lower()
-            category_lower = product.category.lower()
-            
-            for keyword in keywords:
-                if keyword in title_lower:
-                    score += 3
-                if keyword in desc_lower:
-                    score += 2
-                if keyword in category_lower:
-                    score += 4
-            
-            if score > 0:
-                scored_products.append((product, score))
-        
-        scored_products.sort(key=lambda x: x[1], reverse=True)
-        products_dict = [product.to_dict() for product, score in scored_products[:20]]
-        
-        return jsonify({
-            'products': products_dict,
-            'query': query,
-            'ai_powered': True
-        }), 200
-        
+        return jsonify({'products': formatted_products})
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 

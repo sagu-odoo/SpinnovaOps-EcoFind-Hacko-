@@ -29,15 +29,19 @@ export const BrowseProducts: React.FC = () => {
     try {
       const filters = selectedCategory ? { category: selectedCategory } : {};
       const response = await productsAPI.getAll(filters);
-      setProducts(response.data.products || []);
+      const products = response.data.products || [];
+      console.log('Loaded products:', products); // Debug log
+      setProducts(products);
     } catch (error) {
       console.error('Failed to load products:', error);
+      setProducts([]); // Set empty array on error
     } finally {
       setIsLoading(false);
     }
   };
 
   const handleSearchResults = (searchResults: Product[]) => {
+    console.log('Search results:', searchResults); // Debug log
     setProducts(searchResults);
   };
 
